@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มีอะไรจะบอก...</title>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; background-color: #ffebee; padding-top: 50px; }
+        .heart { font-size: 100px; color: red; animation: beat .25s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.2); } }
+        h1 { color: #d32f2f; }
+        .btn { padding: 15px 25px; font-size: 18px; cursor: pointer; border: none; border-radius: 10px; margin: 10px; }
+        .yes { background-color: #ff4081; color: white; }
+        .no { background-color: #ddd; }
+    </style>
+</head>
+<body>
+    <div class="heart">❤️</div>
+    <h1>ผมชอบเธอมากเลยนะ...</h1>
+    <p>เป็นแฟนกับผมนะครับ?</p>
+    
+    <button class="btn yes" onclick="alert('งื้อออ ขอบคุณนะ ดีใจที่สุดเลย! ❤️')">เป็นค่ะ/ครับ</button>
+    <button class="btn no" onclick="moveButton(this)">ไม่เป็น</button>
+
+    <script>
+        // ฟังก์ชันทำให้ปุ่ม "ไม่" หนีเวลาจะกด (แกล้งขำๆ)
+        function moveButton(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
